@@ -1,0 +1,839 @@
+---
+pagetitle: "Tablechart"
+format:
+  revealjs:
+    width: 1080
+    height: 700
+    margin: 0.1
+    max-scale: 1.8
+    center: true
+    navigation-mode: vertical
+    theme: dark
+    transition: slide
+    background-transition: fade
+    controls: true
+    controls-layout: bottom-right
+    controls-tutorial: false
+    menu: false
+    code-overflow: wrap
+    code-line-numbers: false
+    css: "assets/css/style.css"
+    link-external-newwindow: true
+revealjs-plugins:
+  - tablechart
+---
+
+# Tablechart {.title-slide}
+
+[For Reveal.js and Quarto]{.subtitle}
+
+::: {.hero data-chart-sequence=""}
+::: {.tablechart data-chart="column" data-chart-fit="fill"}
+| | |
+|---|---|
+| One | 1 |
+| Two | 2 |
+| Three | 3 |
+:::
+
+::: {.tablechart data-chart="donut" data-chart-fit="fill"}
+| | |
+|---|---|
+| One | 1 |
+| Two | 1 |
+| Three | 1 |
+:::
+
+::: {.tablechart data-chart="waterfall" data-chart-fit="fill"}
+| | |
+|---|---|
+| **One** | 1 |
+| Two | 2 |
+| **Three** | 3 |
+:::
+:::
+
+# Simple charts
+
+Sometimes you just want a simple chart in a Quarto Reveal.js presentation. Simple colours, simple Markdown tables. Tablechart does that.
+
+## Accessibility
+
+Tablechart makes a chart from a table, and the table stays in the slide. A screen reader reads the table, so it gets every name and value, also those that do not fit on the chart.
+
+Lines also have markers, parts with too little contrast get a border, and there is no animation if the system asks for reduced motion. See [Accessibility](https://martinomagnifico.github.io/tablechart/accessibility/) in the Tablechart documentation.
+
+## Six main types
+
+::: {.smallgrid data-chart-sequence=""}
+::: {.tablechart data-chart="column" data-chart-aspect="0.6"}
+| | |
+|---|---|
+| Spring | 70 |
+| Summer | 48 |
+| Autumn | 62 |
+:::
+
+::: {.tablechart data-chart="bar"}
+| | |
+|---|---|
+| Spring | 70 |
+| Summer | 48 |
+| Autumn | 62 |
+:::
+
+::: {.tablechart data-chart="line" data-chart-aspect="0.6" data-chart-shape="smooth" data-chart-animate="grow"}
+| | |
+|---|---|
+| Spring | 70 |
+| Summer | 48 |
+| Autumn | 62 |
+:::
+
+::: {.tablechart data-chart="area" data-chart-aspect="0.84" data-chart-shape="smooth" data-chart-animate="grow"}
+| | |
+|---|---|
+| Spring | 70 |
+| Summer | 48 |
+| Autumn | 62 |
+:::
+
+::: {.tablechart data-chart="waterfall" data-chart-aspect="0.84"}
+| | |
+|---|---|
+| Spring | 70 |
+| Summer | 48 |
+| Autumn | 62 |
+:::
+
+::: {.tablechart data-chart="donut"}
+| | |
+|---|---|
+| Spring | 70 |
+| Summer | 48 |
+| Autumn | 62 |
+:::
+:::
+
+## Scatter charts, with bubbles and groups
+
+::: {.narrow .twogroups .r-stretch}
+::: {.tablechart data-chart="scatter" data-chart-fit="fill"}
+| Variety | Harvest per tree (kg) | Price per kg (€) | Trees | [Use]{data-group=""} |
+|---|---:|---:|---:|---|
+| Elstar | 62 | 1.20 | 420 | Eating |
+| Jonagold | 75 | 1.05 | 310 | Eating |
+| Braeburn | 48 | 1.45 | 180 | Eating |
+| Gala | 55 | 1.30 | 260 | Eating |
+| Cox | 35 | 1.85 | 120 | Eating |
+| Discovery | 30 | 1.75 | 60 | Eating |
+| Boskoop | 70 | 0.95 | 200 | Cooking |
+| Granny Smith | 40 | 1.60 | 90 | Cooking |
+
+: **Eating and cooking apples**
+:::
+:::
+
+## Diverging charts
+
+::: {.tablechart .r-stretch data-chart="diverging" data-chart-axis="" data-chart-fit="fill"}
+| | [Disagree]{data-side="left"} | [Somewhat disagree]{data-side="left"} | [Neutral]{data-side="middle"} | Somewhat agree | Agree |
+|---|---:|---:|---:|---:|---:|
+| Taste | 1% | 2% | 7% | 22% | 68% |
+| Price | 4% | 8% | 18% | 35% | 35% |
+| Grown nearby | 8% | 15% | 27% | 30% | 20% |
+| Organic | 15% | 22% | 28% | 20% | 15% |
+| Packaging | 30% | 28% | 22% | 12% | 8% |
+
+: **How important is this when you buy apples?**<br>share of answers
+:::
+
+
+# Set it up
+
+It’s easy.
+
+## Install and enable
+
+Add the extension to your Quarto project:
+
+```console
+quarto add martinomagnifico/quarto-tablechart
+```
+
+Then enable it in your YAML header:
+
+```yaml
+format:
+  revealjs:
+    tablechart:
+      buildonload: true
+revealjs-plugins:
+  - tablechart
+```
+
+## Markdown table
+
+A Markdown table in a fenced div with `data-chart` becomes a chart. A line that starts with `: ` after the table is the caption.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="column" data-chart-fit="fill"}
+| Season | Apples |
+|---|---:|
+| Spring | 58 |
+| Summer | 72 |
+| Autumn | 70 |
+
+: **Apples picked**<br>thousands
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart data-chart="column"}
+| Season | Apples |
+|---|---:|
+| Spring | 58 |
+| Summer | 72 |
+| Autumn | 70 |
+
+: **Apples picked**<br>thousands
+:::
+````
+:::
+:::
+
+## As large as the slide
+
+With `.r-stretch` and `data-chart-fit="fill"`, a chart fills the height left on the slide.
+
+::: {.tablechart .r-stretch data-chart="column" data-chart-axis="" data-chart-grid="" data-chart-fit="fill"}
+| Season | Apples |
+|---|---:|
+| Spring | 58 |
+| Summer | 72 |
+| Autumn | 70 |
+| Winter | 91 |
+
+: **Apples picked**<br>thousands
+:::
+
+## Next to other content
+
+`.r-stretch` only works on an element directly in the slide. If the chart is in a column, `.r-stretch` goes on the columns. With `data-chart-fit="fill"`, the chart fills its column.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="column" data-chart-fit="fill"}
+| Season | Apples |
+|---|---:|
+| Spring | 58 |
+| Summer | 72 |
+| Autumn | 70 |
+
+: **Apples picked**<br>thousands
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="column" data-chart-fit="fill"}
+| Season | Apples |
+|---|---:|
+| Spring | 58 |
+| Summer | 72 |
+| Autumn | 70 |
+:::
+:::
+:::
+````
+:::
+:::
+
+# Chart types
+
+The value of `data-chart` is the type of chart.
+
+## Bar
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="bar" data-chart-fit="fill"}
+| Variety | Apples |
+|---|---:|
+| Elstar | 62 |
+| Jonagold | 48 |
+| Braeburn | 35 |
+| Gala | 27 |
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart data-chart="bar"}
+| Variety | Apples |
+|---|---:|
+| Elstar | 62 |
+| Jonagold | 48 |
+| Braeburn | 35 |
+| Gala | 27 |
+:::
+````
+:::
+:::
+
+## Line
+
+Each value column is a line. The column header is the name of the line.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="line" data-chart-fit="fill"}
+| Year | North | South |
+|---|---:|---:|
+| 2016 | 41 | 30 |
+| 2019 | 58 | 39 |
+| 2022 | 77 | 52 |
+| 2025 | 105 | 61 |
+
+: **Apples per tree**
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart data-chart="line"}
+| Year | North | South |
+|---|---:|---:|
+| 2016 | 41 | 30 |
+| 2019 | 58 | 39 |
+| 2022 | 77 | 52 |
+| 2025 | 105 | 61 |
+
+: **Apples per tree**
+:::
+````
+:::
+:::
+
+## Highlight a line
+
+If a column header is bold, the other lines are fainter.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="line" data-chart-fit="fill"}
+| Year | **North** | South | East |
+|---|---:|---:|---:|
+| 2016 | 41 | 30 | 22 |
+| 2019 | 58 | 39 | 35 |
+| 2022 | 77 | 52 | 41 |
+| 2025 | 105 | 61 | 70 |
+
+: **Apples per tree**
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart data-chart="line"}
+| Year | **North** | South | East |
+|---|---:|---:|---:|
+| 2016 | 41 | 30 | 22 |
+| 2019 | 58 | 39 | 35 |
+| 2022 | 77 | 52 | 41 |
+| 2025 | 105 | 61 | 70 |
+
+: **Apples per tree**
+:::
+````
+:::
+:::
+
+## Area
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="area" data-chart-stack="" data-chart-fit="fill"}
+| Month | Juice | Cider |
+|---|---:|---:|
+| Aug | 12 | 4 |
+| Sep | 38 | 15 |
+| Oct | 52 | 28 |
+| Nov | 30 | 22 |
+| Dec | 14 | 9 |
+
+: **Litres pressed**<br>thousands
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart data-chart="area" data-chart-stack=""}
+| Month | Juice | Cider |
+|---|---:|---:|
+| Aug | 12 | 4 |
+| Sep | 38 | 15 |
+| Oct | 52 | 28 |
+| Nov | 30 | 22 |
+| Dec | 14 | 9 |
+
+: **Litres pressed**<br>thousands
+:::
+````
+:::
+:::
+
+## Waterfall
+
+If a row name is bold, the row is a total.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="waterfall" data-chart-fit="fill"}
+| Step | Apples |
+|---|---:|
+| **Picked** | 74.5 |
+| Windfalls | 28.2 |
+| Bruised | -16.1 |
+| Peelings | -13.3 |
+| **Pressed** | 73.3 |
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart data-chart="waterfall"}
+| Step | Apples |
+|---|---:|
+| **Picked** | 74.5 |
+| Windfalls | 28.2 |
+| Bruised | -16.1 |
+| Peelings | -13.3 |
+| **Pressed** | 73.3 |
+:::
+````
+:::
+:::
+
+## Donut and pie
+
+On a donut, a bold row is the total in the middle. If you want a pie, set `data-chart="pie"`.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="donut" data-chart-fit="fill"}
+| Use | Apples |
+|---|---:|
+| **Picked** | 68.7 |
+| Juiced | 38.2 |
+| Eaten fresh | 18.1 |
+| Sold whole | 12.4 |
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart data-chart="donut"}
+| Use | Apples |
+|---|---:|
+| **Picked** | 68.7 |
+| Juiced | 38.2 |
+| Eaten fresh | 18.1 |
+| Sold whole | 12.4 |
+:::
+````
+:::
+:::
+
+## Scatter
+
+The first value column goes across, the second goes up.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="scatter" data-chart-fit="fill"}
+| Variety | Harvest per tree (kg) | Price per kg (€) |
+|---|---:|---:|
+| Elstar | 62 | 1.20 |
+| Jonagold | 75 | 1.05 |
+| Braeburn | 48 | 1.45 |
+| Gala | 55 | 1.30 |
+| Cox | 35 | 1.85 |
+| Discovery | 30 | 1.75 |
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart data-chart="scatter"}
+| Variety | Harvest per tree (kg) | Price per kg (€) |
+|---|---:|---:|
+| Elstar | 62 | 1.20 |
+| Jonagold | 75 | 1.05 |
+| Braeburn | 48 | 1.45 |
+| Gala | 55 | 1.30 |
+| Cox | 35 | 1.85 |
+| Discovery | 30 | 1.75 |
+:::
+````
+:::
+:::
+
+## Diverging
+
+If a column header has `data-side="left"`, that answer goes left of the middle line.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="diverging" data-chart-fit="fill"}
+| | [Not important]{data-side="left"} | [Not very important]{data-side="left"} | Important | Very important |
+|---|---:|---:|---:|---:|
+| Taste | 3% | 7% | 22% | 68% |
+| Price | 12% | 18% | 35% | 35% |
+| Grown nearby | 23% | 27% | 30% | 20% |
+| Organic | 37% | 28% | 20% | 15% |
+
+: **How important is this when you buy apples?**
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart data-chart="diverging"}
+| | [Not important]{data-side="left"} | [Not very important]{data-side="left"} | Important | Very important |
+|---|---:|---:|---:|---:|
+| Taste | 3% | 7% | 22% | 68% |
+| Price | 12% | 18% | 35% | 35% |
+| Grown nearby | 23% | 27% | 30% | 20% |
+| Organic | 37% | 28% | 20% | 15% |
+
+: **How important is this when you buy apples?**
+:::
+````
+:::
+:::
+
+## Candlestick
+
+The value columns are the open, high, low and close of each row. If the close is higher than the open, the candle is green. If it is lower, the candle is red.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart .candles data-chart="candlestick" data-chart-fit="fill"}
+| Day | Open | High | Low | Close |
+|---|---:|---:|---:|---:|
+| 2 Mar | 24.00 | 24.55 | 23.71 | 24.38 |
+| 3 Mar | 24.41 | 24.62 | 23.58 | 23.74 |
+| 4 Mar | 23.70 | 24.46 | 23.52 | 24.29 |
+| 5 Mar | 24.33 | 25.08 | 24.18 | 24.91 |
+| 6 Mar | 24.95 | 25.12 | 24.21 | 24.36 |
+| 9 Mar | 24.40 | 24.58 | 23.86 | 24.02 |
+| 10 Mar | 24.05 | 24.97 | 23.94 | 24.83 |
+
+: **The price of an orchard share**<br>euro, per day
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart data-chart="candlestick"}
+| Day | Open | High | Low | Close |
+|---|---:|---:|---:|---:|
+| 2 Mar | 24.00 | 24.55 | 23.71 | 24.38 |
+| 3 Mar | 24.41 | 24.62 | 23.58 | 23.74 |
+| 4 Mar | 23.70 | 24.46 | 23.52 | 24.29 |
+| 5 Mar | 24.33 | 25.08 | 24.18 | 24.91 |
+| 6 Mar | 24.95 | 25.12 | 24.21 | 24.36 |
+| 9 Mar | 24.40 | 24.58 | 23.86 | 24.02 |
+| 10 Mar | 24.05 | 24.97 | 23.94 | 24.83 |
+
+: **The price of an orchard share**<br>euro, per day
+:::
+````
+:::
+:::
+
+# Steps
+
+A chart can come on one step as a whole, or build up over several steps.
+
+## The whole chart on one step
+
+If the chart has Reveal's `.fragment` class, the whole chart is a step. It builds when that step comes.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart .fragment data-chart="column" data-chart-fit="fill"}
+| Season | Apples |
+|---|---:|
+| Spring | 58 |
+| Summer | 72 |
+| Autumn | 70 |
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart .fragment data-chart="column"}
+| Season | Apples |
+|---|---:|
+| Spring | 58 |
+| Summer | 72 |
+| Autumn | 70 |
+:::
+````
+:::
+:::
+
+## Every row on a step
+
+If the chart has `data-fragment=""`, each row comes on a step of its own.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="column" data-fragment="" data-chart-fit="fill"}
+| Season | Apples |
+|---|---:|
+| Spring | 58 |
+| Summer | 72 |
+| Autumn | 70 |
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart data-chart="column" data-fragment=""}
+| Season | Apples |
+|---|---:|
+| Spring | 58 |
+| Summer | 72 |
+| Autumn | 70 |
+:::
+````
+:::
+:::
+
+## Some rows on a step
+
+If a row name is in italics, only that row comes on a step. The other rows are there from the start. A span with `.fragment` does the same, and can set `data-fragment-index`.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="column" data-chart-fit="fill"}
+| Grove | Apples |
+|---|---:|
+| North | 58 |
+| *South* | 72 |
+| [East]{.fragment} | 70 |
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart data-chart="column"}
+| Grove | Apples |
+|---|---:|
+| North | 58 |
+| *South* | 72 |
+| [East]{.fragment} | 70 |
+:::
+````
+:::
+:::
+
+## A total on a step
+
+If a row name is in bold italics, the row is a total that comes on a step.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="waterfall" data-chart-fit="fill"}
+| Step | Apples |
+|---|---:|
+| **Picked** | 74.5 |
+| *Windfalls* | 28.2 |
+| *Bruised* | -16.1 |
+| *Peelings* | -13.3 |
+| ***Pressed*** | 73.3 |
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart data-chart="waterfall"}
+| Step | Apples |
+|---|---:|
+| **Picked** | 74.5 |
+| *Windfalls* | 28.2 |
+| *Bruised* | -16.1 |
+| *Peelings* | -13.3 |
+| ***Pressed*** | 73.3 |
+:::
+````
+:::
+:::
+
+## A line on a step
+
+If a column header is in italics, that line comes on a step.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="line" data-chart-fit="fill"}
+| Year | North | South | *East* |
+|---|---:|---:|---:|
+| 2016 | 41 | 30 | 22 |
+| 2019 | 58 | 39 | 35 |
+| 2022 | 77 | 52 | 41 |
+| 2025 | 105 | 61 | 70 |
+
+: **Apples per tree**
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart data-chart="line"}
+| Year | North | South | *East* |
+|---|---:|---:|---:|
+| 2016 | 41 | 30 | 22 |
+| 2019 | 58 | 39 | 35 |
+| 2022 | 77 | 52 | 41 |
+| 2025 | 105 | 61 | 70 |
+
+: **Apples per tree**
+:::
+````
+:::
+:::
+
+# More
+
+## Annotations
+
+A Markdown list right after the table holds the annotations, such as a trend, a bracket or a reference line.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="column" data-chart-fit="fill"}
+| Year | Apples |
+|---|---:|
+| 2022 | 91 |
+| 2023 | 102 |
+| 2024 | 116 |
+
+- trend years=2 at=0.5: *Per year* +13%
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart data-chart="column"}
+| Year | Apples |
+|---|---:|
+| 2022 | 91 |
+| 2023 | 102 |
+| 2024 | 116 |
+
+- trend years=2 at=0.5: *Per year* +13%
+:::
+````
+:::
+:::
+
+## From a JSON source
+
+A chart can also read its rows from a JSON file with `data-chart-src`.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="column" data-chart-src="assets/data/apples.json" data-chart-fit="fill"}
+: **Apples picked**
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart data-chart="column"
+     data-chart-src="assets/data/apples.json"}
+: **Apples picked**
+:::
+````
+:::
+:::
+
+## Axis, gridlines and patterns
+
+If you want an axis, gridlines or patterns, set `data-chart-axis=""`, `data-chart-grid=""` or `data-chart-patterns=""`.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="column" data-chart-stack="" data-chart-axis="" data-chart-grid="" data-chart-patterns="" data-chart-fit="fill"}
+| Year | Farm shop | Market | Online |
+|---|---:|---:|---:|
+| 2023 | 64 | 38 | 22 |
+| 2024 | 71 | 45 | 30 |
+| 2025 | 69 | 57 | 41 |
+
+: **Apples sold**<br>thousands
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {.tablechart data-chart="column"
+     data-chart-stack=""
+     data-chart-axis=""
+     data-chart-grid=""
+     data-chart-patterns=""}
+| Year | Farm shop | Market | Online |
+|---|---:|---:|---:|
+| 2023 | 64 | 38 | 22 |
+| 2024 | 71 | 45 | 30 |
+| 2025 | 69 | 57 | 41 |
+
+: **Apples sold**<br>thousands
+:::
+````
+:::
+:::
+
+## Tooltips and legend toggles
+
+If you point at a year, or focus the plot with Tab and use the arrow keys, the values show. If you click a name in the legend, its line turns off or on.
+
+::: {.tablechart .r-stretch data-chart="line" data-chart-legend="toggle" data-chart-fit="fill"}
+| Year | North | [South]{data-line="dashed"} | [East]{data-line="dotted"} | West |
+|---|---:|---:|---:|---:|
+| 2016 | 41 | 30 | 22 | 35 |
+| 2019 | 58 | 39 | 35 | 37 |
+| 2022 | 77 | 52 | 41 | 48 |
+| 2025 | 105 | 61 | 70 | 55 |
+
+: **Apples per tree**<br>each
+:::
+
+## On a light slide {background-color="#f3efe9"}
+
+Tablechart measures the background behind the chart, and the text and borders follow it.
+
+::: {.tablechart .r-stretch data-chart="waterfall" data-chart-fit="fill"}
+| Step | Apples |
+|---|---:|
+| **Picked** | 74.5 |
+| Windfalls | 28.2 |
+| Bruised | -16.1 |
+| Peelings | -13.3 |
+| **Pressed** | 73.3 |
+
+: **The same chart, nothing set**<br>thousands of apples
+:::
+
+
+# That’s it!
+
+See the [styling with CSS variables demo](demo-styling.html), the [Reveal.js plugin demos](https://martinomagnifico.github.io/reveal.js-tablechart/demo/demo.html), and the [Tablechart documentation](https://martinomagnifico.github.io/tablechart/).

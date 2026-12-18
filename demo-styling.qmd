@@ -1,0 +1,259 @@
+---
+title: "Tablechart"
+subtitle: "For Reveal.js and Quarto, styling with CSS variables"
+format:
+  revealjs:
+    width: 1080
+    height: 700
+    margin: 0.1
+    max-scale: 1.8
+    center: true
+    theme: default
+    navigation-mode: vertical
+    transition: slide
+    background-transition: fade
+    controls: true
+    controls-layout: bottom-right
+    controls-tutorial: false
+    menu: false
+    code-overflow: wrap
+    code-line-numbers: false
+    highlight-style: github
+    # No external `css:` file. Everything this deck styles is plain CSS custom
+    # properties in the document header, so load order never matters.
+    include-in-header:
+      text: |
+        <style>
+        :root {
+          --r-background-color: #f3efe9;
+          --r-main-color: #16323f;
+          --r-heading-color: #16323f;
+          --r-link-color: #2f6f8f;
+          --r-link-color-hover: #173a4b;
+          --r-heading-text-transform: none;
+          --r-main-font-size: 36px;
+
+          --tablechart-font-size: 0.5em;
+          --tablechart-bar-color: #2f6f8f;
+          --tablechart-slice-color: #2f6f8f;
+          --tablechart-series-color-end: #173a4b;
+          --tablechart-slice-color-end: #173a4b;
+          --tablechart-up-color: #2f6f8f;
+          --tablechart-down-color: #2b7d70;
+          --tablechart-total-color: #9fb3bd;
+          --tablechart-value-on-dark: #ffffff;
+          --tablechart-value-on-light: #16323f;
+          --tablechart-corner-radius: 6px;
+        }
+
+        .reveal .slides section { text-align: center; }
+        .reveal p { font-size: calc(0.85 * var(--r-main-font-size)); }
+        .reveal p.small { font-size: calc(0.7 * var(--r-main-font-size)); }
+        .reveal pre.sourceCode code { padding: 0.8em 1em; font-size: 0.9em; }
+
+        /* A chart and its code side by side: both cards as high as the higher one. */
+        /* Room above and below the content, also for a chart that stretches: Reveal counts this padding in its height. */
+        .reveal .slides section:not(.stack) { padding-block: 32px; }
+        .reveal .columns { display: flex; align-items: stretch; }
+        .reveal .columns > .column { display: flex; flex-direction: column; }
+        .reveal .columns > .column > .tablechart,
+        .reveal .columns > .column > .code-copy-outer-scaffold,
+        .reveal .columns > .column > .code-copy-outer-scaffold > div.sourceCode,
+        .reveal .columns > .column > .code-copy-outer-scaffold pre.sourceCode { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+        .reveal .columns > .column > .code-copy-outer-scaffold pre.sourceCode code { flex: 1; min-width: 0; box-sizing: border-box; }
+        .reveal .columns pre.sourceCode code,
+        .reveal .columns pre.sourceCode code > span { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+        .tablechart {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          margin: 0 auto;
+          padding: 1.4em;
+          border: 1px solid color-mix(in oklab, currentColor 22%, transparent);
+          border-radius: 1rem;
+          box-sizing: border-box;
+        }
+
+        .narrow { max-width: 72%; margin: 0 auto; }
+
+        .warm {
+          --tablechart-up-color: #b4552d;
+          --tablechart-down-color: #d69a52;
+          --tablechart-total-color: #cfc4b4;
+          --tablechart-value-on-dark: #ffffff;
+          --tablechart-value-on-light: #3a2312;
+        }
+
+        .fruity {
+          --tablechart-color-1: #b4552d;
+          --tablechart-color-2: #d69a52;
+          --tablechart-color-3: #5d8a66;
+          --tablechart-color-4: #8c7b6b;
+        }
+
+        .boldpatterns {
+          --tablechart-pattern-opacity: 0.45;
+          --tablechart-pattern-size: 12px;
+          --tablechart-pattern-width: 2px;
+        }
+
+        .reveal .has-dark-background {
+          --tablechart-bar-color: #4f9fd0;
+          --tablechart-up-color: #4f9fd0;
+          --tablechart-down-color: #46bda4;
+          --tablechart-total-color: #7d95a6;
+          --tablechart-value-on-light: #051525;
+          color: #e7eef3;
+        }
+        .reveal .has-dark-background h2,
+        .reveal .has-dark-background h3 { color: #ffffff; }
+        </style>
+revealjs-plugins:
+  - tablechart
+---
+
+# Styling with CSS variables
+
+This deck keeps Tablechart’s own stylesheet and only sets CSS variables in `include-in-header`.
+
+```yaml
+format:
+  revealjs:
+    include-in-header:
+      text: |
+        <style>
+        :root {
+          --tablechart-bar-color: #2f6f8f;
+          --tablechart-corner-radius: 6px;
+        }
+        </style>
+```
+
+## Deck-wide colours
+
+Every chart inherits `:root` variables automatically.
+
+::: {.narrow}
+::: {.tablechart data-chart="column" data-chart-axis="" data-chart-grid=""}
+| Season | Apples |
+|---|---:|
+| Spring | 58 |
+| Summer | 72 |
+| Autumn | 70 |
+| Winter | 91 |
+
+: **Apples picked**<br>thousands
+:::
+:::
+
+## Per-chart class: waterfall colours
+
+Set variables on a class for a single slide or chart.
+
+::: columns
+::: {.column width="52%"}
+::: {.tablechart .warm data-chart="waterfall"}
+| Step | Apples |
+|---|---:|
+| **Picked** | 74.5 |
+| Windfalls | 28.2 |
+| **Pressed** | 102.7 |
+
+: **Three colours**<br>thousands of apples
+:::
+:::
+
+::: {.column width="48%"}
+```css
+.warm {
+  --tablechart-up-color: #b4552d;
+  --tablechart-down-color: #d69a52;
+  --tablechart-total-color: #cfc4b4;
+  --tablechart-value-on-dark: #ffffff;
+  --tablechart-value-on-light: #3a2312;
+}
+```
+:::
+:::
+
+## Custom palette
+
+Use `--tablechart-color-1`, `-2`, and on for donuts, pies, bars, and lines.
+
+::: columns
+::: {.column width="52%"}
+::: {.tablechart .fruity data-chart="donut" data-chart-aspect="0.55"}
+| Use | Apples |
+|---|---:|
+| **Picked** | 74.5 |
+| Juiced | 38.2 |
+| Eaten fresh | 18.1 |
+| Sold whole | 12.4 |
+| Composted | 5.8 |
+
+: **Four colours**<br>thousands of apples
+:::
+:::
+
+::: {.column width="48%"}
+```css
+.fruity {
+  --tablechart-color-1: #b4552d;
+  --tablechart-color-2: #d69a52;
+  --tablechart-color-3: #5d8a66;
+  --tablechart-color-4: #8c7b6b;
+}
+```
+:::
+:::
+
+## Styled patterns
+
+Adjust pattern opacity, spacing, and stroke width with variables.
+
+::: columns
+::: {.column width="52%"}
+::: {.tablechart .boldpatterns data-chart="column" data-chart-stack="" data-chart-patterns=""}
+| Year | Farm shop | Market | Online |
+|---|---:|---:|---:|
+| 2023 | 64 | 38 | 22 |
+| 2024 | 71 | 45 | 30 |
+| 2025 | 69 | 57 | 41 |
+
+: **Apples sold**<br>thousands
+:::
+:::
+
+::: {.column width="48%"}
+```css
+.boldpatterns {
+  --tablechart-pattern-opacity: 0.45;
+  --tablechart-pattern-size: 12px;
+  --tablechart-pattern-width: 2px;
+}
+```
+:::
+:::
+
+## A dark slide in a light deck {background-color="#051525"}
+
+Tablechart measures the slide background and adjusts text and contrast automatically.
+
+::: {.narrow}
+::: {.tablechart data-chart="waterfall"}
+| Step | Apples |
+|---|---:|
+| **Picked** | 74.5 |
+| Windfalls | 28.2 |
+| Bruised | -16.1 |
+| Peelings | -13.3 |
+| **Pressed** | 73.3 |
+
+: **On a dark background**<br>thousands of apples
+:::
+:::
+
+## That’s it!
+
+For all CSS variables, see the [Tablechart documentation](https://martinomagnifico.github.io/tablechart/reference/variables.html), or go back to the [main demo](demo.html).

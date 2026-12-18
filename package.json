@@ -1,0 +1,12 @@
+{
+  "name": "quarto-tablechart",
+  "version": "2.0.6",
+  "private": true,
+  "scripts": {
+    "start": "quarto preview demo.qmd",
+    "build": "quarto render",
+    "prebuild": "npm run sync:local && node -e \"require('fs').rmSync('docs',{recursive:true,force:true})\"",
+    "sync": "node scripts/sync-plugin.mjs",
+    "sync:local": "node scripts/sync-plugin.mjs --local"
+  }
+}

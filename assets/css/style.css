@@ -1,0 +1,222 @@
+:root {
+	--r-heading-text-transform: none;
+	--r-background-color: #051525;
+	--r-link-color: #3399ff;
+	--r-link-color-hover: #aaddff;
+	--r-heading1-size: 2.7em;
+	--r-main-font-size: 36px;
+	--r-block-margin: 1.8rem;
+	--code-full-bg: #142433;
+	--code-rgba-bg: rgba(91, 102, 112, 0.3);
+
+	--demo-ink: #e7eef3;
+	--demo-muted: #8ea6b4;
+	--r-main-color: var(--demo-ink);
+	--r-heading-color: #ffffff;
+
+	--tablechart-bar-color: #4f9fd0;
+	--tablechart-slice-color: #4f9fd0;
+	--tablechart-series-color-end: #a9d3f0;
+	--tablechart-slice-color-end: #a9d3f0;
+	--tablechart-up-color: #4f9fd0;
+	--tablechart-down-color: #46bda4;
+	--tablechart-total-color: #7d95a6;
+	--tablechart-value-on-light: #051525;
+}
+
+.reveal {
+	color: var(--demo-ink);
+	--tablechart-font-size: 0.5em;
+}
+
+.reveal .slides section {
+	text-align: center;
+}
+
+/* Room above and below the content, also for a chart that stretches: Reveal counts this padding in its height. */
+.reveal .slides section:not(.stack) {
+	padding-block: 32px;
+}
+
+.reveal p {
+	font-size: calc(0.85 * var(--r-main-font-size));
+	line-height: 1.4;
+}
+
+.reveal .small,
+.reveal small,
+.reveal p.small {
+	font-size: calc(0.7 * var(--r-main-font-size));
+}
+
+.small code,
+.reveal small code,
+p code {
+	font-size: 0.7em;
+}
+
+.reveal p code,
+.reveal ul code,
+.reveal li code {
+	background: var(--code-rgba-bg);
+	padding: 0.15em 0.25em;
+	border-radius: 0.25em;
+}
+
+.reveal div.sourceCode {
+	border: none;
+	border-radius: 8px;
+}
+
+.reveal pre.sourceCode code {
+	background: var(--code-full-bg);
+	padding: 0.8em 1em;
+	font-size: 0.9em;
+	line-height: 1.45;
+}
+
+/* A chart and its code side by side: both cards as high as the higher one. */
+.reveal .columns {
+	display: flex;
+	align-items: stretch;
+}
+
+.reveal .columns > .column {
+	display: flex;
+	flex-direction: column;
+}
+
+.reveal .columns > .column > .tablechart,
+.reveal .columns > .column > .code-copy-outer-scaffold,
+.reveal .columns > .column > .code-copy-outer-scaffold > div.sourceCode,
+.reveal .columns > .column > .code-copy-outer-scaffold pre.sourceCode {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-width: 0;
+}
+
+.reveal .columns > .column > .code-copy-outer-scaffold pre.sourceCode code {
+	flex: 1;
+	min-width: 0;
+	box-sizing: border-box;
+}
+
+/* A long line in the code beside a chart wraps instead of running out of its card. */
+.reveal .columns pre.sourceCode code,
+.reveal .columns pre.sourceCode code > span {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* Framed chart card used across the demos. */
+.tablechart {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	margin: 0;
+	padding: 1.4em;
+	border: 1px solid color-mix(in oklab, currentColor 25%, transparent);
+	border-radius: 1rem;
+	box-sizing: border-box;
+}
+
+.tablechart[data-chart-fit="fill"] {
+	justify-content: flex-start;
+}
+
+.reveal .slides section > .tablechart:not(.r-stretch) {
+	max-width: 80%;
+	margin: 0 auto;
+}
+
+/* Hero strip on the intro slide. */
+.hero {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-items: center;
+	gap: 1em;
+	margin: 0.6em auto 0;
+	width: 72%;
+	opacity: 0.92;
+}
+
+.hero .tablechart {
+	font-size: 0.4em;
+	aspect-ratio: 1;
+	height: auto;
+	min-width: 0;
+	min-height: 0;
+	padding: 1em;
+	box-sizing: border-box;
+	justify-content: flex-start;
+}
+
+/* Six-up chart grid. */
+.smallgrid {
+	--tablechart-animation-sequence-delay: 0.2s;
+	--tablechart-min-height: 100px;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.5em;
+	padding: 0 2em;
+}
+
+.smallgrid .tablechart {
+	padding: 1em;
+}
+
+.smallgrid [data-chart="donut"] {
+	--tablechart-value-size: 0.95em;
+	--tablechart-centre-size: 1.2em;
+}
+
+/* Two charts side by side. */
+.pair {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.4em;
+	margin-bottom: 0.6em;
+}
+
+.narrow {
+	max-width: 68%;
+	margin: 0 auto;
+}
+
+.twogroups {
+	--tablechart-color-1: #4f9fd0;
+	--tablechart-color-2: #e0a35b;
+}
+
+/* Light slide within a dark deck. */
+.reveal .has-light-background {
+	--tablechart-bar-color: #16323f;
+	--tablechart-up-color: #16323f;
+	--tablechart-down-color: #2b7d70;
+	--tablechart-total-color: #9fb3bd;
+	--tablechart-value-on-dark: #f3efe9;
+	--tablechart-value-on-light: #16323f;
+	--tablechart-series-color: #16323f;
+	--tablechart-slice-color: #16323f;
+	--tablechart-series-color-end: #5b8aa1;
+	--tablechart-slice-color-end: #5b8aa1;
+	color: #16323f;
+}
+
+.reveal .has-light-background h1,
+.reveal .has-light-background h2,
+.reveal .has-light-background h3 {
+	color: #16323f;
+}
+
+.reveal .has-light-background p {
+	color: #41606d;
+}
+
+/* Candlesticks in green and red, apart from the up and down colours of the waterfall. */
+.candles {
+	--tablechart-candle-up-color: #3f9d63;
+	--tablechart-candle-down-color: #d0564a;
+	--tablechart-candle-up-fill: #3f9d63;
+}
