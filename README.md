@@ -4,7 +4,7 @@
 
 A Quarto extension for [Reveal.js](https://revealjs.com) that turns Markdown or HTML tables into accessible, animated charts: column, bar, line, area, waterfall, donut, pie, scatter, diverging and candlestick.
 
-[![Screenshot](https://martinomagnifico.github.io/reveal.js-tablechart/screenshot.png)](https://martinomagnifico.github.io/quarto-tablechart/docs/demo.html)
+[![Screenshot](https://martinomagnifico.github.io/quarto-tablechart/screenshot.png)](https://martinomagnifico.github.io/quarto-tablechart/docs/demo.html)
 
 In its core is [Tablechart](https://martinomagnifico.github.io/tablechart/) via [reveal.js-tablechart](https://github.com/martinomagnifico/reveal.js-tablechart), with a lightweight Quarto bridge so native Quarto fenced divs, Markdown table captions, annotation lists, and cell attributes work without writing raw HTML.
 
