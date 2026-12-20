@@ -66,7 +66,7 @@ Lines also have markers, parts with too little contrast get a border, and there 
 ## Six main types
 
 ::: {.smallgrid data-chart-sequence=""}
-::: {.tablechart data-chart="column" data-chart-aspect="0.6"}
+::: {.tablechart data-chart="column" data-chart-fit="fill"}
 | | |
 |---|---|
 | Spring | 70 |
@@ -74,7 +74,7 @@ Lines also have markers, parts with too little contrast get a border, and there 
 | Autumn | 62 |
 :::
 
-::: {.tablechart data-chart="bar"}
+::: {.tablechart data-chart="bar" data-chart-fit="fill"}
 | | |
 |---|---|
 | Spring | 70 |
@@ -82,7 +82,7 @@ Lines also have markers, parts with too little contrast get a border, and there 
 | Autumn | 62 |
 :::
 
-::: {.tablechart data-chart="line" data-chart-aspect="0.6" data-chart-shape="smooth" data-chart-animate="grow"}
+::: {.tablechart data-chart="line" data-chart-fit="fill" data-chart-shape="smooth" data-chart-animate="grow"}
 | | |
 |---|---|
 | Spring | 70 |
@@ -90,7 +90,7 @@ Lines also have markers, parts with too little contrast get a border, and there 
 | Autumn | 62 |
 :::
 
-::: {.tablechart data-chart="area" data-chart-aspect="0.84" data-chart-shape="smooth" data-chart-animate="grow"}
+::: {.tablechart data-chart="area" data-chart-fit="fill" data-chart-shape="smooth" data-chart-animate="grow"}
 | | |
 |---|---|
 | Spring | 70 |
@@ -98,7 +98,7 @@ Lines also have markers, parts with too little contrast get a border, and there 
 | Autumn | 62 |
 :::
 
-::: {.tablechart data-chart="waterfall" data-chart-aspect="0.84"}
+::: {.tablechart data-chart="waterfall" data-chart-fit="fill"}
 | | |
 |---|---|
 | Spring | 70 |
@@ -106,7 +106,7 @@ Lines also have markers, parts with too little contrast get a border, and there 
 | Autumn | 62 |
 :::
 
-::: {.tablechart data-chart="donut"}
+::: {.tablechart data-chart="donut" data-chart-fit="fill"}
 | | |
 |---|---|
 | Spring | 70 |
@@ -745,9 +745,9 @@ A Markdown list right after the table holds the annotations, such as a trend, a 
 :::
 :::
 
-## From a JSON source
+## From a JSON or CSV file
 
-A chart can also read its rows from a JSON file with `data-chart-src`.
+A chart can also read its rows from a JSON or CSV file with `data-chart-src`.
 
 ::: {.columns .r-stretch}
 ::: {.column width="50%"}
@@ -766,9 +766,91 @@ A chart can also read its rows from a JSON file with `data-chart-src`.
 :::
 :::
 
+## Change the data with a transform
+
+If a CSV file has more than the chart needs, a small function can choose the rows and the columns.
+
+```{=html}
+<script>
+window.tablechartTransforms = {
+  north: (lines) => lines
+    .filter(([id, year, station], index) =>
+      index === 0 || station === "North")
+    .map(([id, year, station, temperature]) =>
+      [year, temperature])
+};
+</script>
+```
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="line" data-chart-src="assets/data/stations.csv" data-chart-transform="north" data-chart-fit="fill"}
+: **Temperature in the north**
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+```{=html}
+<script>
+window.tablechartTransforms = {
+  north: (lines) => lines
+    .filter(([id, year, station], index) =>
+      index === 0 || station === "North")
+    .map(([id, year, station, temperature]) =>
+      [year, temperature])
+};
+</script>
+```
+
+::: {data-chart="line"
+     data-chart-src="assets/data/stations.csv"
+     data-chart-transform="north"}
+: **Temperature in the north**
+:::
+````
+:::
+:::
+
+## From Python or R
+
+A chart can have a code cell in it. The table of that cell, such as a pandas DataFrame, becomes the chart.
+
+::: {.columns .r-stretch}
+::: {.column width="50%"}
+::: {.tablechart data-chart="line" data-chart-legend="true" data-chart-fit="fill"}
+| year | North | South |
+|---|---:|---:|
+| 2023 | 11.8 | 12.9 |
+| 2024 | 11.2 | 12.4 |
+| 2025 | 11.6 | 12.7 |
+
+: **Temperature per station**
+:::
+:::
+
+::: {.column width="50%"}
+````markdown
+::: {data-chart="line" data-chart-legend="true"}
+: **Temperature per station**
+
+```{{python}}
+#| echo: false
+import pandas as pd
+stations = pd.read_csv("stations.csv")
+stations.pivot(index="year",
+  columns="station", values="temperature")
+```
+:::
+````
+:::
+:::
+
+With R, `knitr::kable()` makes the table.
+
 ## Axis, gridlines and patterns
 
-If you want an axis, gridlines or patterns, set `data-chart-axis=""`, `data-chart-grid=""` or `data-chart-patterns=""`.
+If you want an axis, gridlines or patterns, set `data-chart-axis=""`, `data-chart-grid=""` or `data-chart-patterns=""`. For all charts, in the YAML: `axis: true`, `grid: true` or `patterns: true`.
 
 ::: {.columns .r-stretch}
 ::: {.column width="50%"}
@@ -802,9 +884,26 @@ If you want an axis, gridlines or patterns, set `data-chart-axis=""`, `data-char
 :::
 :::
 
+## Options for all charts
+
+An attribute is for one chart. If all charts need the same setting, it can go in the YAML header, under `tablechart:`.
+
+```yaml
+format:
+  revealjs:
+    tablechart:
+      axis: true
+      grid: true
+      legend: toggle
+revealjs-plugins:
+  - tablechart
+```
+
+If a chart has the attribute too, the attribute wins: `data-chart-grid="false"` turns the gridlines off for that chart. See [all options](https://martinomagnifico.github.io/tablechart/reference/options.html).
+
 ## Tooltips and legend toggles
 
-If you point at a year, or focus the plot with Tab and use the arrow keys, the values show. If you click a name in the legend, its line turns off or on.
+If you point at a year, or focus the plot with Tab and use the arrow keys, the values show. If you click a name in the legend, its line turns off or on (`data-chart-legend="toggle"`, or `legend: toggle` in the YAML).
 
 ::: {.tablechart .r-stretch data-chart="line" data-chart-legend="toggle" data-chart-fit="fill"}
 | Year | North | [South]{data-line="dashed"} | [East]{data-line="dotted"} | West |

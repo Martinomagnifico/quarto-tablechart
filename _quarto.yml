@@ -6,7 +6,7 @@ project:
   render:
     - demo.qmd
     - demo-styling.qmd
-  # JSON data files referenced by `data-chart-src` are not discovered by Quarto
+  # JSON and CSV files referenced by `data-chart-src` are not discovered by Quarto
   # automatically, so copy `assets/` alongside the rendered demos.
   resources:
     - assets/

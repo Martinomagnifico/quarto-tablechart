@@ -26,3 +26,6 @@ yarn-error.log*
 # Misc
 .cache/
 .temp/
+
+/.quarto/
+**/*.quarto_ipynb

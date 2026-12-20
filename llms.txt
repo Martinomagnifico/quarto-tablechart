@@ -1,0 +1,15 @@
+# Tablechart for Quarto
+
+> A Quarto extension that makes a chart from a table in a Reveal.js presentation. A chart is a fenced div with `data-chart` and a Markdown table, a CSV or JSON file, or a Python or R cell.
+
+## Files for AI tools
+
+- [Making a chart in Quarto](https://martinomagnifico.github.io/quarto-tablechart/ai/charts.md): the syntax, the rules, steps, data from files and code cells, and the options in YAML.
+- [Every type and attribute](https://martinomagnifico.github.io/tablechart/ai/charts.md): the guide of Tablechart itself, with which type for which data. Its markup is HTML, and its attributes also work on a fenced div.
+- [Styling](https://martinomagnifico.github.io/tablechart/ai/styling.md): the rules for a style in the colours of a brand, and every CSS variable.
+
+## Docs
+
+- [README](https://github.com/martinomagnifico/quarto-tablechart/blob/main/README.md)
+- [Demo](https://martinomagnifico.github.io/quarto-tablechart/docs/demo.html), and its [source](https://github.com/martinomagnifico/quarto-tablechart/blob/main/demo.qmd)
+- [Styling demo](https://martinomagnifico.github.io/quarto-tablechart/docs/demo-styling.html), and its [source](https://github.com/martinomagnifico/quarto-tablechart/blob/main/demo-styling.qmd)

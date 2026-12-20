@@ -119,21 +119,23 @@
 
 	const prepareFigure = (figure) => {
 		const table = figure.querySelector("table");
+		// The output of a code cell has its table inside other elements.
+		const block = Array.from(figure.children).find((child) => child.contains(table));
 		if (table) {
 			table.classList.remove("caption-top", "table");
 			hoistCellAttributes(table);
 			if (!figure.querySelector(":scope > figcaption")) {
 				const cap = table.querySelector(":scope > caption");
 				if (cap && cap.textContent.trim()) {
-					table.before(toFigcaption(cap));
+					figure.prepend(toFigcaption(cap));
 				} else {
 					const p = Array.from(figure.querySelectorAll(":scope > p")).find((el) =>
 						CAPTION_PREFIX.test(el.textContent || "")
 					);
-					if (p) table.before(toFigcaption(p));
+					if (p) figure.prepend(toFigcaption(p));
 				}
 			}
-			const next = table.nextElementSibling;
+			const next = block.nextElementSibling;
 			if (next && !next.classList.contains("chart-annotations")) convertAnnotations(next);
 		} else if (!figure.querySelector(":scope > figcaption")) {
 			const p = Array.from(figure.querySelectorAll(":scope > p")).find((el) =>
@@ -180,6 +182,18 @@
 			hoistCellAttributes(figure.querySelector("table"));
 		}
 	};
+
+	// The YAML of a presentation cannot have functions, so a script in it puts them in `window.tablechartTransforms`.
+	const addTransforms = () => {
+		const initialize = Reveal.initialize;
+		Reveal.initialize = (options = {}) => {
+			const settings = options.tablechart ?? {};
+			const transforms = { ...window.tablechartTransforms, ...settings.transforms };
+			return initialize.call(Reveal, { ...options, tablechart: { ...settings, transforms } });
+		};
+	};
+
+	if (window.Reveal) addTransforms();
 
 	if (document.querySelector(".reveal")) {
 		upgradeQuartoCharts();

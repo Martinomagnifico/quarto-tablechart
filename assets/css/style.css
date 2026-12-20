@@ -158,17 +158,23 @@ p code {
 	--tablechart-min-height: 100px;
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
+	grid-auto-rows: 240px;
 	gap: 0.5em;
 	padding: 0 2em;
 }
 
 .smallgrid .tablechart {
+	box-sizing: border-box;
 	padding: 1em;
 }
 
 .smallgrid [data-chart="donut"] {
 	--tablechart-value-size: 0.95em;
 	--tablechart-centre-size: 1.2em;
+	--tablechart-name-size: 0.85em;
+	--tablechart-legend-padding: 0;
+	--tablechart-legend-border: none;
+	--tablechart-legend-gap: 0.6em;
 }
 
 /* Two charts side by side. */
