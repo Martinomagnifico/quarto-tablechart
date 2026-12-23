@@ -1,0 +1,4 @@
+/* The Quarto theme makes a figure caption 0.7em. The title of a chart keeps the size of the chart's text, as in Reveal.js. */
+.reveal .slide [data-chart] > figcaption {
+	font-size: inherit;
+}

@@ -115,37 +115,81 @@ Lines also have markers, parts with too little contrast get a border, and there 
 :::
 :::
 
-## Scatter charts, with bubbles and groups
+## Scatter, diverging, candlestick, radial
 
-::: {.narrow .twogroups .r-stretch}
+::: {.smallgrid data-chart-sequence=""}
 ::: {.tablechart data-chart="scatter" data-chart-fit="fill"}
-| Variety | Harvest per tree (kg) | Price per kg (€) | Trees | [Use]{data-group=""} |
-|---|---:|---:|---:|---|
-| Elstar | 62 | 1.20 | 420 | Eating |
-| Jonagold | 75 | 1.05 | 310 | Eating |
-| Braeburn | 48 | 1.45 | 180 | Eating |
-| Gala | 55 | 1.30 | 260 | Eating |
-| Cox | 35 | 1.85 | 120 | Eating |
-| Discovery | 30 | 1.75 | 60 | Eating |
-| Boskoop | 70 | 0.95 | 200 | Cooking |
-| Granny Smith | 40 | 1.60 | 90 | Cooking |
-
-: **Eating and cooking apples**
-:::
+| | Harvest | Price |
+|---|---:|---:|
+| Elstar | 62 | 1.20 |
+| Jonagold | 75 | 1.05 |
+| Braeburn | 48 | 1.45 |
+| Cox | 35 | 1.85 |
+| Discovery | 30 | 1.75 |
 :::
 
-## Diverging charts
+::: {.tablechart data-chart="diverging" data-chart-fit="fill"}
+| | [No]{data-side="left"} | [Unsure]{data-side="middle"} | Yes |
+|---|---:|---:|---:|
+| Taste | 5% | 15% | 80% |
+| Price | 20% | 30% | 50% |
+| Packaging | 50% | 30% | 20% |
+:::
 
-::: {.tablechart .r-stretch data-chart="diverging" data-chart-axis="" data-chart-fit="fill"}
-| | [Disagree]{data-side="left"} | [Somewhat disagree]{data-side="left"} | [Neutral]{data-side="middle"} | Somewhat agree | Agree |
-|---|---:|---:|---:|---:|---:|
-| Taste | 1% | 2% | 7% | 22% | 68% |
-| Price | 4% | 8% | 18% | 35% | 35% |
-| Grown nearby | 8% | 15% | 27% | 30% | 20% |
-| Organic | 15% | 22% | 28% | 20% | 15% |
-| Packaging | 30% | 28% | 22% | 12% | 8% |
+::: {.tablechart data-chart="candlestick" data-chart-fit="fill"}
+| | Open | High | Low | Close |
+|---|---:|---:|---:|---:|
+| 1 | 24.0 | 24.6 | 23.7 | 24.4 |
+| 2 | 24.4 | 24.9 | 24.1 | 24.2 |
+| 3 | 24.2 | 24.3 | 23.5 | 23.7 |
+| 4 | 23.7 | 24.5 | 23.6 | 24.3 |
+| 5 | 24.3 | 25.1 | 24.2 | 24.9 |
+| 6 | 24.9 | 25.2 | 24.4 | 24.6 |
+| 7 | 24.6 | 25.4 | 24.5 | 25.2 |
+| 8 | 25.2 | 25.3 | 24.6 | 24.8 |
+| 9 | 24.8 | 25.6 | 24.7 | 25.5 |
+| 10 | 25.5 | 26.0 | 25.3 | 25.8 |
+:::
 
-: **How important is this when you buy apples?**<br>share of answers
+::: {.tablechart data-chart="line" data-chart-polar="" data-chart-legend="false" data-chart-fit="fill"}
+| | Bramley | Discovery |
+|---|---:|---:|
+| Taste | 6 | 8 |
+| Juice | 9 | 6 |
+| Storage | 8 | 3 |
+| Yield | 7 | 6 |
+| Colour | 4 | 9 |
+:::
+
+::: {.tablechart data-chart="column" data-chart-polar="" data-chart-ordered="" data-chart-fit="fill"}
+| | |
+|---|---:|
+| Jan | 80 |
+| Feb | 60 |
+| Mar | 55 |
+| Apr | 40 |
+| May | 45 |
+| Jun | 50 |
+| Jul | 70 |
+| Aug | 75 |
+| Sep | 65 |
+| Oct | 85 |
+| Nov | 95 |
+| Dec | 90 |
+:::
+
+::: {.tablechart data-chart="column" data-chart-polar="" data-chart-stack="" data-chart-legend="false" data-chart-fit="fill"}
+| | Calm | Breeze | Strong |
+|---|---:|---:|---:|
+| N | 5 | 8 | 3 |
+| NE | 3 | 4 | 1 |
+| E | 4 | 6 | 2 |
+| SE | 2 | 3 | 1 |
+| S | 6 | 9 | 4 |
+| SW | 8 | 12 | 7 |
+| W | 7 | 10 | 6 |
+| NW | 4 | 6 | 2 |
+:::
 :::
 
 
@@ -768,16 +812,16 @@ A chart can also read its rows from a JSON or CSV file with `data-chart-src`.
 
 ## Change the data with a transform
 
-If a CSV file has more than the chart needs, a small function can choose the rows and the columns.
+A small function can choose the rows and columns of a CSV file.
 
 ```{=html}
 <script>
 window.tablechartTransforms = {
+  // id, year, station, temperature
   north: (lines) => lines
-    .filter(([id, year, station], index) =>
-      index === 0 || station === "North")
-    .map(([id, year, station, temperature]) =>
-      [year, temperature])
+    .filter((line, i) => i === 0 ||
+      line[2] === "North")
+    .map((line) => [line[1], line[3]])
 };
 </script>
 ```
@@ -794,18 +838,17 @@ window.tablechartTransforms = {
 ```{=html}
 <script>
 window.tablechartTransforms = {
+  // id, year, station, temperature
   north: (lines) => lines
-    .filter(([id, year, station], index) =>
-      index === 0 || station === "North")
-    .map(([id, year, station, temperature]) =>
-      [year, temperature])
+    .filter((line, i) => i === 0 ||
+      line[2] === "North")
+    .map((line) => [line[1], line[3]])
 };
 </script>
 ```
-
 ::: {data-chart="line"
-     data-chart-src="assets/data/stations.csv"
-     data-chart-transform="north"}
+  data-chart-transform="north"
+  data-chart-src="assets/data/stations.csv"}
 : **Temperature in the north**
 :::
 ````
