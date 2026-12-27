@@ -1,0 +1,83 @@
+{
+  "Chart": {
+    "prefix": "chart",
+    "body": [
+      "::: {data-chart=\"${1|column,bar,line,area,waterfall,donut,pie,scatter,diverging,candlestick|}\"}",
+      "| ${2:Season} | ${3:Apples} |",
+      "|---|---:|",
+      "| ${4:Spring} | ${5:58} |",
+      "| ${6:Summer} | ${7:72} |",
+      "",
+      ": **${8:Title}**",
+      ":::",
+      "$0"
+    ],
+    "description": "A chart from a Markdown table."
+  },
+  "Chart with steps": {
+    "prefix": "chart-steps",
+    "body": [
+      "::: {data-chart=\"${1|column,bar,line,area,waterfall|}\" data-fragment=\"\"}",
+      "| ${2:Season} | ${3:Apples} |",
+      "|---|---:|",
+      "| ${4:Spring} | ${5:58} |",
+      "| ${6:Summer} | ${7:72} |",
+      ":::",
+      "$0"
+    ],
+    "description": "A chart with each row on a step of its own."
+  },
+  "Chart from a file": {
+    "prefix": "chart-file",
+    "body": [
+      "::: {data-chart=\"${1|column,bar,line,area,waterfall,donut,pie|}\" data-chart-src=\"${2:assets/data/data.csv}\"}",
+      ": **${3:Title}**",
+      ":::",
+      "$0"
+    ],
+    "description": "A chart with its data in a CSV or JSON file."
+  },
+  "Chart from Python": {
+    "prefix": "chart-python",
+    "body": [
+      "::: {data-chart=\"${1|line,column,bar,area|}\" data-chart-legend=\"\"}",
+      ": **${2:Title}**",
+      "",
+      "```{python}",
+      "#| echo: false",
+      "${3:df}",
+      "```",
+      ":::",
+      "$0"
+    ],
+    "description": "A chart from a pandas or polars DataFrame."
+  },
+  "Chart from R": {
+    "prefix": "chart-r",
+    "body": [
+      "::: {data-chart=\"${1|line,column,bar,area|}\" data-chart-legend=\"\"}",
+      ": **${2:Title}**",
+      "",
+      "```{r}",
+      "#| echo: false",
+      "knitr::kable(${3:df}, row.names = FALSE)",
+      "```",
+      ":::",
+      "$0"
+    ],
+    "description": "A chart from a table of knitr::kable()."
+  },
+  "Chart that fills the slide": {
+    "prefix": "chart-fill",
+    "body": [
+      "::: {.r-stretch data-chart=\"${1|column,bar,line,area,waterfall,donut,pie|}\" data-chart-fit=\"fill\"}",
+      "| ${2:Season} | ${3:Apples} |",
+      "|---|---:|",
+      "| ${4:Spring} | ${5:58} |",
+      "| ${6:Summer} | ${7:72} |",
+      ":::",
+      "$0"
+    ],
+    "description": "A chart as high as the space that is left on the slide."
+  }
+}

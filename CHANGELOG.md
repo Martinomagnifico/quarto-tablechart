@@ -1,11 +1,15 @@
 # Changelog
 
-## [Unreleased]
+## [2.0.9] - 2026-12-27
+
+### Changed
+- Uses reveal.js-tablechart 2.0.9 and Tablechart 2.0.9, with polar charts and `data-chart-tooltip="point"`.
 
 ### Added
 - A chart from a Python or R cell: a chart div can have the cell in it, with a DataFrame or `knitr::kable()`.
 - `window.tablechartTransforms`: transforms for `data-chart-src`, as the YAML of a presentation cannot have functions.
 - `data-chart-src` reads CSV files.
+- `_schema.yml` and `_snippets.json` for Quarto Wizard: completion of the options and attributes, and snippets for a chart.
 - Files for AI tools: `llms.txt`, and a Markdown file for making a chart.
 
 ## [2.0.2] - 2026-12-16

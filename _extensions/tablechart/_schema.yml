@@ -1,0 +1,160 @@
+$schema: https://m.canouil.dev/quarto-wizard/assets/schema/v2/extension-schema.json
+
+formats:
+  revealjs:
+    tablechart:
+      type: object
+      description: Options for all charts in the presentation. An attribute on a chart wins over the option.
+      additionalProperties: true
+      properties:
+        buildonload:
+          type: boolean
+          default: true
+          description: Builds the charts on the first slide that opens. If false, they are shown at once.
+        replay:
+          type: boolean
+          default: true
+          description: Builds a chart again each time its slide comes back.
+        animate:
+          type: [boolean, string]
+          default: true
+          enum: [true, false, grow, sweep, changes]
+          description: How the charts build. If false, the charts have no animation and no steps.
+        controls:
+          type: boolean
+          default: false
+          description: Previous and Next buttons on a chart with steps.
+        axis:
+          type: [boolean, string]
+          default: false
+          enum: [true, false, right]
+          description: Numbers along the value axis.
+        grid:
+          type: boolean
+          default: false
+          description: A light line at each number of the value axis.
+        legend:
+          type: [boolean, string]
+          default: false
+          enum: [true, false, toggle]
+          description: A legend. With toggle, the names in it turn series off and on.
+        legendPlace:
+          type: string
+          default: below
+          enum: [below, top, inside]
+          description: The place of the legend.
+        labels:
+          type: string
+          default: outside
+          enum: [outside, inside]
+          description: The values inside or outside the columns or bars.
+        values:
+          type: string
+          description: The values that are shown, such as "first last" or "highest".
+        shape:
+          type: string
+          default: straight
+          enum: [straight, step, smooth]
+          description: The shape of a line.
+        tooltip:
+          type: [boolean, string]
+          enum: [true, false, auto, crosshair, point]
+          description: When a chart has a tooltip.
+        patterns:
+          type: [boolean, array]
+          default: false
+          items:
+            type: string
+          description: Patterns to tell series apart without colour alone, or a list of pattern names.
+        polar:
+          type: boolean
+          default: false
+          description: Shows a column, line or area chart in a circle, as a radar, rose or wind rose chart.
+        aspect:
+          type: number
+          description: The height of a chart as a share of its width, such as 0.5.
+        menu:
+          type: boolean
+          default: false
+          description: A menu with the data table and a CSV download.
+
+attributes:
+  Div:
+    data-chart:
+      type: string
+      enum: [column, bar, line, area, waterfall, donut, pie, scatter, diverging, candlestick]
+      description: Makes the div a chart, of this type.
+    data-chart-axis:
+      type: string
+      enum: ["", "false", right, left]
+      description: Numbers along the value axis.
+    data-chart-grid:
+      type: string
+      enum: ["", "false"]
+      description: A light line at each number of the value axis.
+    data-chart-legend:
+      type: string
+      enum: ["", "false", toggle]
+      description: A legend. With toggle, the names in it turn series off and on.
+    data-chart-legend-place:
+      type: string
+      enum: [below, top, inside]
+      description: The place of the legend.
+    data-chart-labels:
+      type: string
+      enum: [inside, outside]
+      description: The values inside or outside the columns or bars.
+    data-chart-values:
+      type: string
+      description: The values that are shown, such as "first last" or "highest".
+    data-chart-shape:
+      type: string
+      enum: [straight, step, smooth]
+      description: The shape of a line.
+    data-chart-animate:
+      type: string
+      enum: [grow, sweep, changes, "false"]
+      description: How the chart builds.
+    data-chart-tooltip:
+      type: string
+      enum: ["true", "false", crosshair, point]
+      description: When the chart has a tooltip.
+    data-chart-polar:
+      type: string
+      enum: ["", "false"]
+      description: Shows a column, line or area chart in a circle, as a radar, rose or wind rose chart.
+    data-chart-aspect:
+      type: string
+      description: The height of the chart as a share of its width, such as 0.5.
+    data-chart-fit:
+      type: string
+      enum: ["", fill]
+      description: The chart fits in the height of the div. With fill, it fills that height.
+    data-chart-stack:
+      type: string
+      description: Stacks the series of a column, bar or area chart.
+    data-chart-patterns:
+      type: string
+      description: Patterns to tell series apart without colour alone, or a JSON list of pattern names.
+    data-chart-highlight:
+      type: string
+      description: The series that stand out, by name or by number from 1.
+    data-chart-src:
+      type: string
+      description: The address of a CSV or JSON file with the data.
+      completion:
+        type: file
+        extensions: [csv, tsv, json]
+    data-chart-transform:
+      type: string
+      description: The name of a function in window.tablechartTransforms that changes the data of the file first.
+    data-chart-sequence:
+      type: string
+      description: On a div around charts. The charts build one after the other.
+    data-fragment:
+      type: string
+      description: Each row of the chart comes on a step of its own.
+
+classes:
+  r-stretch:
+    description: With data-chart-fit="fill", the chart fills the height that is left on the slide.

@@ -21,6 +21,7 @@ There are no automated tests. A change is done when `npm run build` passes, and 
   - `tablechart-quarto.js`: the bridge, and the only script here that gets edits.
   - `tablechart.js` and `tablechart.css`: copies from reveal.js-tablechart. The sync overwrites them, so a fix goes in that repository.
   - `_extension.yml`: the scripts and the default options. The sync sets its version.
+  - `_schema.yml` and `_snippets.json`: completion and snippets for Quarto Wizard. If an option or attribute changes, they change too.
 - `demo.qmd` and `demo-styling.qmd`: the demos.
 - `assets/`: the CSS and data of the demos.
 - `docs/`: the rendered demos. The build replaces this folder, so nothing in it gets edits.
